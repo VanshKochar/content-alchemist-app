@@ -172,66 +172,30 @@ export function ContentForm({ formAction }: ContentFormProps) {
                             type="single"
                             value={field.value}
                             onValueChange={(value) => {
-                                if (value) field.onChange(value);
+                              if (value) field.onChange(value);
                             }}
                             className="gap-2 justify-start flex-wrap"
-                            >
+                          >
                             {availableFormats.map((format) => (
-                                <FormItem key={format}>
+                              <FormItem key={format}>
                                 <FormControl>
-                                    <ToggleGroupItem value={format} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
+                                  <ToggleGroupItem
+                                    value={format}
+                                    className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent"
+                                  >
                                     {format}
-                                    </ToggleGroupItem>
+                                  </ToggleGroupItem>
                                 </FormControl>
-                                </FormItem>
+                              </FormItem>
                             ))}
-                            </ToggleGroup>
+                          </ToggleGroup>
                         )}
-                        />
-                    </FormItem>
-                    )}
-                />
-            </div>
-             <div className="space-y-3">
-                 <h3 className="text-base font-medium text-muted-foreground">Tone</h3>
-                 <FormField
-                    control={form.control}
-                    name="creatorTone"
-                    render={({ field }) => (
-                    <FormItem>
-                        <Controller
-                        control={form.control}
-                        name="creatorTone"
-                        render={({ field }) => (
-                            <ToggleGroup
-                            type="single"
-                            value={field.value}
-                            onValueChange={(value) => {
-                                if (value) field.onChange(value);
-                            }}
-                            className="gap-2 flex-wrap justify-start"
-                            >
-                            {['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling'].map((tone) => (
-                                <FormItem key={tone}>
-                                <FormControl>
-                                    <ToggleGroupItem value={tone} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
-                                    {tone}
-                                    </ToggleGroupItem>
-                                </FormControl>
-                                </FormItem>
-                            ))}
-                            </ToggleGroup>
-                        )}
-                        />
+                      />
                     </FormItem>
                     )}
                 />
             </div>
         </div>
-        
-        {/* Hidden fields */}
-        <input type="hidden" {...form.register('audienceLevel')} />
-        <input type="hidden" {...form.register('goal')} />
       </form>
     </Form>
   );
