@@ -33,7 +33,7 @@ const formSchema = z.object({
   creatorNiche: z
     .string()
     .min(3, 'Niche must be at least 3 characters.')
-    .max(100, 'Niche must be 100 characters or less.'),
+    .max(500, 'Niche must be 500 characters or less.'),
   targetPlatform: z.enum(['YouTube', 'Instagram', 'X', 'LinkedIn']),
   contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']),
