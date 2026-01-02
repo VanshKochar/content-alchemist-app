@@ -32,11 +32,7 @@ export async function generateContent(prevState: State, formData: FormData): Pro
   }
   
   const input: GeneratePlatformOptimizedContentInput = {
-    creatorNiche: parsed.data.creatorNiche,
-    targetPlatform: parsed.data.targetPlatform,
-    contentFormat: parsed.data.contentFormat,
-    creatorTone: parsed.data.creatorTone,
-    goal: parsed.data.goal,
+    ...parsed.data,
     audienceLevel: parsed.data.audienceLevel === 'general' ? undefined : parsed.data.audienceLevel,
   };
 
