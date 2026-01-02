@@ -5,7 +5,8 @@ import { generateContent } from '@/app/actions';
 import { ContentForm } from '@/components/content-form';
 import { ContentDisplay } from '@/components/content-display';
 import type { GeneratePlatformOptimizedContentOutput } from '@/ai/flows/generate-platform-optimized-content';
-import { AlchemyIcon } from '@/components/icons';
+import { Badge } from '@/components/ui/badge';
+import { Wand2 } from 'lucide-react';
 
 type InitialState = {
   data: GeneratePlatformOptimizedContentOutput | null;
@@ -21,22 +22,27 @@ export default function Home() {
   const [state, formAction] = useActionState(generateContent, initialState);
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="w-96 fixed top-0 left-0 h-full overflow-y-auto bg-background border-r border-border p-8">
-        <div className="flex items-center gap-3 mb-10">
-          <AlchemyIcon className="w-8 h-8 text-primary" />
-          <h1 className="text-2xl font-bold text-foreground tracking-wide">
-            Content Alchemy
-          </h1>
-        </div>
+    <main className="container mx-auto max-w-5xl px-4 py-8 md:py-16">
+      <div className="flex flex-col items-center text-center">
+        <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/10 text-primary font-medium py-1 px-3">
+            <Wand2 className="w-3 h-3 mr-2"/>
+            Content Alchemist
+        </Badge>
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground mb-4 text-balance">
+          AI Content Generator
+        </h1>
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-12">
+          Generate free scripts, posts, and ideas for social media videos, explainers, marketing campaigns, and more.
+        </p>
+      </div>
+      
+      <div className="flex flex-col items-center w-full">
         <ContentForm formAction={formAction} />
-      </aside>
+      </div>
 
-      <main className="ml-96 flex-1 p-8">
-        <div className="max-w-4xl mx-auto">
-          <ContentDisplay state={state} />
-        </div>
-      </main>
-    </div>
+      <div className="mt-16">
+        <ContentDisplay state={state} />
+      </div>
+    </main>
   );
 }
