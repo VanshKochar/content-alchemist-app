@@ -27,12 +27,16 @@ export async function generateContent(prevState: State, formData: FormData): Pro
   const parsed = formSchema.safeParse(rawFormData);
 
   if (!parsed.success) {
-    return { data: null, error: 'Invalid form data.' };
+    // A more detailed error message can be constructed from parsed.error
+    return { data: null, error: 'Invalid form data. Please check your inputs.' };
   }
   
   const input: GeneratePlatformOptimizedContentInput = {
-    ...parsed.data,
-    creatorNiche: parsed.data.creatorNiche || '',
+    creatorNiche: parsed.data.creatorNiche,
+    targetPlatform: parsed.data.targetPlatform,
+    contentFormat: parsed.data.contentFormat,
+    creatorTone: parsed.data.creatorTone,
+    goal: parsed.data.goal,
     audienceLevel: parsed.data.audienceLevel === 'general' ? undefined : parsed.data.audienceLevel,
   };
 

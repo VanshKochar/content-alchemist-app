@@ -16,7 +16,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -199,8 +198,8 @@ export function ContentForm({ formAction }: ContentFormProps) {
                     <FormLabel>Primary Goal</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a goal" />
+                         <SelectTrigger>
+                           <SelectValue placeholder="Select a goal" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
