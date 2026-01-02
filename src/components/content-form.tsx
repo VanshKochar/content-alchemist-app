@@ -38,7 +38,7 @@ const formSchema = z.object({
   contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']),
-  audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', '']).optional(),
+  audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']).optional(),
 });
 
 type ContentFormProps = {
@@ -229,7 +229,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="">General</SelectItem>
+                        <SelectItem value="general">General</SelectItem>
                         <SelectItem value="Beginner">Beginner</SelectItem>
                         <SelectItem value="Intermediate">Intermediate</SelectItem>
                         <SelectItem value="Advanced">Advanced</SelectItem>

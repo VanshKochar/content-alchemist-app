@@ -13,7 +13,7 @@ const formSchema = z.object({
   contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']),
-  audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', '']).optional(),
+  audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']).optional(),
 });
 
 type State = {
@@ -33,7 +33,7 @@ export async function generateContent(prevState: State, formData: FormData): Pro
   const input: GeneratePlatformOptimizedContentInput = {
     ...parsed.data,
     creatorNiche: parsed.data.creatorNiche || '',
-    audienceLevel: parsed.data.audienceLevel === '' ? undefined : parsed.data.audienceLevel,
+    audienceLevel: parsed.data.audienceLevel === 'general' ? undefined : parsed.data.audienceLevel,
   };
 
   try {
