@@ -23,7 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from './icons';
 import React from 'react';
@@ -37,7 +37,7 @@ const formSchema = z.object({
   contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']),
-  audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']).optional(),
+  audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']),
 });
 
 type ContentFormProps = {
@@ -80,16 +80,13 @@ export function ContentForm({ formAction }: ContentFormProps) {
       contentFormat: 'Reel',
       creatorTone: 'Bold',
       goal: 'Engagement',
-      audienceLevel: 'Beginner',
+      audienceLevel: 'general',
     },
   });
 
   return (
-    <Card className="shadow-lg shadow-primary/10">
-      <CardHeader>
-        <CardTitle className="font-headline text-2xl">Your Ingredients</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <Card>
+      <CardContent className="p-6">
         <Form {...form}>
           <form action={formAction} className="space-y-6">
             <FormField
