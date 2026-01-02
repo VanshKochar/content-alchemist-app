@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -6,18 +5,17 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useFormStatus } from 'react-dom';
-import { Loader2, Wand2, ChevronDown } from 'lucide-react';
-
+import { Loader2, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Form, FormControl, FormField, FormItem, FormMessage } from './ui/form';
+  YoutubeIcon,
+  InstagramIcon,
+  XIcon,
+  LinkedinIcon,
+} from '@/components/icons';
 
 const formSchema = z.object({
   creatorNiche: z
@@ -36,31 +34,38 @@ type ContentFormProps = {
 };
 
 const platformFormats: Record<string, string[]> = {
-    YouTube: ['Long', 'Short'],
-    Instagram: ['Post', 'Reel'],
-    X: ['Post', 'Thread'],
-    LinkedIn: ['Post'],
+  YouTube: ['Long', 'Short'],
+  Instagram: ['Post', 'Reel'],
+  X: ['Post', 'Thread'],
+  LinkedIn: ['Post'],
+};
+
+const platformIcons: Record<string, React.FC<any>> = {
+  YouTube: YoutubeIcon,
+  Instagram: InstagramIcon,
+  X: XIcon,
+  LinkedIn: LinkedinIcon,
 };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <Button 
-        type="submit" 
-        disabled={pending} 
-        className="w-full h-14 text-lg font-semibold rounded-xl bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-300"
+    <Button
+      type="submit"
+      size="icon"
+      disabled={pending}
+      className="absolute bottom-4 right-4 h-10 w-10 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-300 flex-shrink-0"
     >
       {pending ? (
-          <Loader2 className="h-6 w-6 animate-spin mr-3" />
+        <Loader2 className="h-5 w-5 animate-spin" />
       ) : (
-          <Wand2 className="h-6 w-6 mr-3" />
+        <Wand2 className="h-5 w-5" />
       )}
-      Generate Content
+      <span className="sr-only">Generate Content</span>
     </Button>
   );
 }
-
 
 export function ContentForm({ formAction }: ContentFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
@@ -90,7 +95,6 @@ export function ContentForm({ formAction }: ContentFormProps) {
       <form
         action={formAction}
         onSubmit={(evt) => {
-          const formData = new FormData(evt.currentTarget);
           form.handleSubmit(() => {
             // Validated, let the form action proceed
           })(evt).catch(() => {
@@ -100,7 +104,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
         }}
         className="w-full max-w-3xl"
       >
-        <div className="relative w-full shadow-2xl shadow-primary/10 rounded-3xl bg-card border border-border/10">
+        <div className="relative w-full">
           <FormField
             control={form.control}
             name="creatorNiche"
@@ -111,109 +115,93 @@ export function ContentForm({ formAction }: ContentFormProps) {
                     placeholder="e.g., The best beach for beginner surfers in Europe"
                     {...field}
                     name={field.name}
-                    className="w-full min-h-[120px] rounded-t-3xl border-0 bg-transparent p-6 text-base resize-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="w-full min-h-[140px] rounded-3xl border-border/10 bg-card p-6 pr-16 text-lg resize-none shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   />
                 </FormControl>
                 <FormMessage className="absolute -bottom-6 left-4 text-red-500" />
               </FormItem>
             )}
           />
-          <div className="p-4 border-t border-border/10 flex flex-wrap items-center justify-start gap-3">
-             <FormField
-              control={form.control}
-              name="creatorTone"
-              render={({ field }) => (
-                <FormItem>
-                  <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
-                    <FormControl>
-                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling'].map((tone) => (
-                        <SelectItem key={tone} value={tone}>
-                          {tone}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="targetPlatform"
-              render={({ field }) => (
-                <FormItem>
-                  <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
-                    <FormControl>
-                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {Object.keys(platformFormats).map((platform) => (
-                          <SelectItem key={platform} value={platform}>
-                            {platform}
-                          </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="contentFormat"
-              render={({ field }) => (
-                <FormItem>
-                  <Select onValueChange={field.onChange} value={field.value} name={field.name}>
-                    <FormControl>
-                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
-                        <SelectValue/>
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {availableFormats.map((format) => (
-                        <SelectItem key={format} value={format}>
-                          {format}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </FormItem>
-              )}
-            />
-             <FormField
-              control={form.control}
-              name="audienceLevel"
-              render={({ field }) => (
-                <FormItem>
-                  <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
-                    <FormControl>
-                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                        <SelectItem value="general">General Audience</SelectItem>
-                        <SelectItem value="Beginner">Beginner</SelectItem>
-                        <SelectItem value="Intermediate">Intermediate</SelectItem>
-                        <SelectItem value="Advanced">Advanced</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </FormItem>
-              )}
-            />
-          </div>
+          <SubmitButton />
         </div>
 
-        <div className="mt-8">
-            <SubmitButton />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-base">
+          <span className="text-muted-foreground font-medium">I'm creating for</span>
+          <FormField
+            control={form.control}
+            name="targetPlatform"
+            render={({ field }) => (
+              <FormItem>
+                <Controller
+                  control={form.control}
+                  name="targetPlatform"
+                  render={({ field }) => (
+                    <ToggleGroup
+                      type="single"
+                      value={field.value}
+                      onValueChange={(value) => {
+                        if (value) field.onChange(value);
+                      }}
+                      className="gap-2"
+                    >
+                      {Object.keys(platformFormats).map((platform) => {
+                         const Icon = platformIcons[platform];
+                         return(
+                          <FormItem key={platform}>
+                            <FormControl>
+                              <ToggleGroupItem value={platform} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
+                                <Icon className="w-5 h-5 mr-2" />
+                                {platform}
+                              </ToggleGroupItem>
+                            </FormControl>
+                          </FormItem>
+                         );
+                      })}
+                    </ToggleGroup>
+                  )}
+                />
+              </FormItem>
+            )}
+          />
+          <span className="text-muted-foreground font-medium">in a</span>
+           <FormField
+            control={form.control}
+            name="creatorTone"
+            render={({ field }) => (
+               <FormItem>
+                 <Controller
+                   control={form.control}
+                   name="creatorTone"
+                   render={({ field }) => (
+                    <ToggleGroup
+                      type="single"
+                      value={field.value}
+                      onValueChange={(value) => {
+                        if (value) field.onChange(value);
+                      }}
+                       className="gap-2"
+                    >
+                      {['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling'].map((tone) => (
+                        <FormItem key={tone}>
+                          <FormControl>
+                             <ToggleGroupItem value={tone} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
+                               {tone}
+                             </ToggleGroupItem>
+                          </FormControl>
+                        </FormItem>
+                      ))}
+                    </ToggleGroup>
+                   )}
+                 />
+               </FormItem>
+            )}
+          />
+           <span className="text-muted-foreground font-medium">style.</span>
         </div>
         
-        {/* Hidden field for goal, can be exposed if needed */}
+        {/* Hidden fields */}
+        <input type="hidden" {...form.register('contentFormat')} />
+        <input type="hidden" {...form.register('audienceLevel')} />
         <input type="hidden" {...form.register('goal')} />
       </form>
     </Form>
