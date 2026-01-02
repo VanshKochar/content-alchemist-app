@@ -22,12 +22,19 @@ type State = {
 };
 
 export async function generateContent(prevState: State, formData: FormData): Promise<State> {
-  const rawFormData = Object.fromEntries(formData.entries());
+  const rawFormData = {
+    creatorNiche: formData.get('creatorNiche'),
+    targetPlatform: formData.get('targetPlatform'),
+    contentFormat: formData.get('contentFormat'),
+    creatorTone: formData.get('creatorTone'),
+    goal: formData.get('goal'),
+    audienceLevel: formData.get('audienceLevel'),
+  };
   
   const parsed = formSchema.safeParse(rawFormData);
 
   if (!parsed.success) {
-    const errorMessages = parsed.error.errors.map((e) => e.message).join(', ');
+    const errorMessages = parsed.error.errors.map((e) => `${e.path.join('.')} is ${e.message}`).join(', ');
     return { data: null, error: `Invalid form data: ${errorMessages}` };
   }
   

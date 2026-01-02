@@ -96,7 +96,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 <FormItem>
                   <FormLabel>Creator Niche / Topic</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="e.g., AI for indie hackers, sustainable fashion, retro gaming..." {...field} />
+                    <Textarea placeholder="e.g., AI for indie hackers, sustainable fashion, retro gaming..." {...field} name={field.name} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -110,7 +110,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Platform</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                       <FormControl>
                         <SelectTrigger>
                            <SelectValue placeholder="Select a platform" />
@@ -141,7 +141,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Format</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a format" />
@@ -167,7 +167,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Tone of Voice</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a tone" />
@@ -193,7 +193,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Primary Goal</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                       <FormControl>
                          <SelectTrigger>
                            <SelectValue placeholder="Select a goal" />
@@ -218,7 +218,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Audience Level</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Optional" />
