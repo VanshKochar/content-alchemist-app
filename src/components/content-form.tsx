@@ -25,7 +25,6 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from './icons';
-import { SidebarGroup, SidebarGroupContent } from './ui/sidebar';
 
 const formSchema = z.object({
   creatorNiche: z
@@ -103,7 +102,12 @@ export function ContentForm({ formAction }: ContentFormProps) {
 
   return (
     <Form {...form}>
-      <form action={formAction} className="h-full flex flex-col">
+      <form 
+        action={(formData) => {
+          form.handleSubmit(() => formAction(formData))();
+        }} 
+        className="h-full flex flex-col"
+      >
         <div className="flex-1 space-y-4 p-4 overflow-y-auto">
           <FormField
             control={form.control}
@@ -113,7 +117,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 <FormLabel>Topic / Niche</FormLabel>
                 <FormControl>
                   <Textarea 
-                    placeholder="e.g., AI for indie hackers, sustainable fashion, retro gaming..." 
+                    placeholder="e.g., AI for indie hackers, sustainable fashion..." 
                     {...field} 
                     name={field.name}
                     className="min-h-[100px] text-base" 
