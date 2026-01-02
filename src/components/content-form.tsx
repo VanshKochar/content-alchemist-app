@@ -143,6 +143,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                                 if (value) field.onChange(value);
                             }}
                             className="gap-2 justify-start flex-wrap"
+                            name={field.name}
                             >
                             {Object.keys(platformFormats).map((platform) => {
                                 const Icon = platformIcons[platform];
@@ -182,6 +183,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                                 if (value) field.onChange(value);
                             }}
                             className="gap-2 justify-start flex-wrap"
+                            name={field.name}
                           >
                             {availableFormats.map((format) => (
                               <FormItem key={format}>
@@ -211,7 +213,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
             render={({ field }) => (
               <FormItem>
                 <h3 className="text-base font-medium text-muted-foreground mb-3">Tone</h3>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a tone" />
@@ -234,7 +236,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
             render={({ field }) => (
               <FormItem>
                 <h3 className="text-base font-medium text-muted-foreground mb-3">Goal</h3>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a goal" />
@@ -256,7 +258,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
             render={({ field }) => (
               <FormItem>
                 <h3 className="text-base font-medium text-muted-foreground mb-3">Audience</h3>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select audience level" />
