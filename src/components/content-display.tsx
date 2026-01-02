@@ -177,11 +177,8 @@ export function ContentDisplay({ state }: ContentDisplayProps) {
         <div className="space-y-4">
           {creatorStrategyInsights.map((insight, index) => (
             <div key={index} className="p-4 bg-background rounded-lg border border-border">
-              <p className="font-semibold text-foreground">
-                {insight.split(':')[0]}
-              </p>
-              <p className="text-muted-foreground mt-1">
-                {insight.substring(insight.indexOf(':') + 1).trim()}
+              <p className="text-foreground leading-relaxed">
+                {insight}
               </p>
             </div>
           ))}
