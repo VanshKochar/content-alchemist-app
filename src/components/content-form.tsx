@@ -16,6 +16,13 @@ import {
   XIcon,
   LinkedinIcon,
 } from '@/components/icons';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
 
 const formSchema = z.object({
   creatorNiche: z
@@ -172,7 +179,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                             type="single"
                             value={field.value}
                             onValueChange={(value) => {
-                              if (value) field.onChange(value);
+                                if (value) field.onChange(value);
                             }}
                             className="gap-2 justify-start flex-wrap"
                           >
@@ -195,6 +202,76 @@ export function ContentForm({ formAction }: ContentFormProps) {
                     )}
                 />
             </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <FormField
+            control={form.control}
+            name="creatorTone"
+            render={({ field }) => (
+              <FormItem>
+                <h3 className="text-base font-medium text-muted-foreground mb-3">Tone</h3>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a tone" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="Professional">Professional</SelectItem>
+                    <SelectItem value="Gen-Z">Gen-Z</SelectItem>
+                    <SelectItem value="Educational">Educational</SelectItem>
+                    <SelectItem value="Bold">Bold</SelectItem>
+                    <SelectItem value="Storytelling">Storytelling</SelectItem>
+                  </SelectContent>
+                </Select>
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="goal"
+            render={({ field }) => (
+              <FormItem>
+                <h3 className="text-base font-medium text-muted-foreground mb-3">Goal</h3>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a goal" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="Growth">Growth</SelectItem>
+                    <SelectItem value="Engagement">Engagement</SelectItem>
+                    <SelectItem value="Authority">Authority</SelectItem>
+                    <SelectItem value="Monetization">Monetization</SelectItem>
+                  </SelectContent>
+                </Select>
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="audienceLevel"
+            render={({ field }) => (
+              <FormItem>
+                <h3 className="text-base font-medium text-muted-foreground mb-3">Audience</h3>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select audience level" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="general">General</SelectItem>
+                    <SelectItem value="Beginner">Beginner</SelectItem>
+                    <SelectItem value="Intermediate">Intermediate</SelectItem>
+                    <SelectItem value="Advanced">Advanced</SelectItem>
+                  </SelectContent>
+                </Select>
+              </FormItem>
+            )}
+          />
         </div>
       </form>
     </Form>
