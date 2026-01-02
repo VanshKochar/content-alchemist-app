@@ -36,8 +36,10 @@ const formSchema = z.object({
   audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']),
 });
 
+type FormValues = z.infer<typeof formSchema>;
+
 type ContentFormProps = {
-  formAction: (payload: FormData) => void;
+  formAction: (payload: FormValues) => void;
 };
 
 const platformFormats: Record<string, ('Short' | 'Video' | 'Post' | 'Thread' | 'Reel')[]> = {
@@ -75,7 +77,7 @@ function SubmitButton() {
 }
 
 export function ContentForm({ formAction }: ContentFormProps) {
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       creatorNiche: '',
@@ -97,10 +99,14 @@ export function ContentForm({ formAction }: ContentFormProps) {
     }
   }, [watchedPlatform, availableFormats, form]);
   
+  const onSubmit = (data: FormValues) => {
+    formAction(data);
+  };
+  
   return (
     <Form {...form}>
       <form
-        action={formAction}
+        onSubmit={form.handleSubmit(onSubmit)}
         className="w-full max-w-3xl"
       >
         <div className="relative w-full">
@@ -113,7 +119,6 @@ export function ContentForm({ formAction }: ContentFormProps) {
                   <Textarea
                     placeholder="e.g., The best beach for beginner surfers in Europe"
                     {...field}
-                    name={field.name}
                     className="w-full min-h-[140px] rounded-3xl border-border/10 bg-card p-6 pr-16 text-lg resize-none shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   />
                 </FormControl>
@@ -143,7 +148,6 @@ export function ContentForm({ formAction }: ContentFormProps) {
                                 if (value) field.onChange(value);
                             }}
                             className="gap-2 justify-start flex-wrap"
-                            name={field.name}
                             >
                             {Object.keys(platformFormats).map((platform) => {
                                 const Icon = platformIcons[platform];
@@ -183,7 +187,6 @@ export function ContentForm({ formAction }: ContentFormProps) {
                                 if (value) field.onChange(value);
                             }}
                             className="gap-2 justify-start flex-wrap"
-                            name={field.name}
                           >
                             {availableFormats.map((format) => (
                               <FormItem key={format}>
@@ -213,7 +216,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
             render={({ field }) => (
               <FormItem>
                 <h3 className="text-base font-medium text-muted-foreground mb-3">Tone</h3>
-                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a tone" />
@@ -236,7 +239,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
             render={({ field }) => (
               <FormItem>
                 <h3 className="text-base font-medium text-muted-foreground mb-3">Goal</h3>
-                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a goal" />
@@ -258,7 +261,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
             render={({ field }) => (
               <FormItem>
                 <h3 className="text-base font-medium text-muted-foreground mb-3">Audience</h3>
-                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select audience level" />

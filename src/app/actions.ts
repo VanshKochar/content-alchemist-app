@@ -21,17 +21,9 @@ type State = {
   error: string | null;
 };
 
-export async function generateContent(prevState: State, formData: FormData): Promise<State> {
-  const rawFormData = {
-    creatorNiche: formData.get('creatorNiche'),
-    targetPlatform: formData.get('targetPlatform'),
-    contentFormat: formData.get('contentFormat'),
-    creatorTone: formData.get('creatorTone'),
-    goal: formData.get('goal'),
-    audienceLevel: formData.get('audienceLevel'),
-  };
+export async function generateContent(prevState: State, formData: unknown): Promise<State> {
   
-  const parsed = formSchema.safeParse(rawFormData);
+  const parsed = formSchema.safeParse(formData);
 
   if (!parsed.success) {
     const errorMessages = parsed.error.errors.map((e) => `${e.path.join('.')} is ${e.message}`).join(', ');
