@@ -1,9 +1,18 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
-import { Inter } from 'next/font/google'
+import { Belleza, Alegreya } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin'] })
+const belleza = Belleza({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-belleza',
+});
+
+const alegreya = Alegreya({
+  subsets: ['latin'],
+  variable: '--font-alegreya',
+});
 
 export const metadata: Metadata = {
   title: 'Content Alchemy',
@@ -17,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className + " antialiased"}>
+      <body className={`${belleza.variable} ${alegreya.variable} antialiased`}>
         {children}
         <Toaster />
       </body>
