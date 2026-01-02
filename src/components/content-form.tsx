@@ -113,9 +113,12 @@ export function ContentForm({ formAction }: ContentFormProps) {
       <CardContent>
         <Form {...form}>
           <form 
-            action={(formData) => {
-              form.handleSubmit(() => formAction(formData))();
-            }} 
+            action={formAction}
+            onSubmit={form.handleSubmit(() => {
+              // handleSubmit will trigger validation.
+              // If validation passes, the form's action will be called by React.
+              // We don't need to manually call formAction here.
+            })}
             className="space-y-8"
           >
             <FormField
