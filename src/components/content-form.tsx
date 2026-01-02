@@ -94,7 +94,6 @@ export function ContentForm({ formAction }: ContentFormProps) {
     <Form {...form}>
       <form
         action={formAction}
-        onSubmit={form.handleSubmit(() => {})}
         className="w-full max-w-3xl"
       >
         <div className="relative w-full">
@@ -118,7 +117,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
           <SubmitButton />
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+        <div className="mt-8 grid grid-cols-1 gap-y-6">
             <div className="space-y-3">
                  <h3 className="text-base font-medium text-muted-foreground">Platform</h3>
                  <FormField
@@ -136,7 +135,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                             onValueChange={(value) => {
                                 if (value) field.onChange(value);
                             }}
-                            className="gap-2 justify-start"
+                            className="gap-2 justify-start flex-wrap"
                             >
                             {Object.keys(platformFormats).map((platform) => {
                                 const Icon = platformIcons[platform];
@@ -175,7 +174,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                             onValueChange={(value) => {
                                 if (value) field.onChange(value);
                             }}
-                            className="gap-2 justify-start"
+                            className="gap-2 justify-start flex-wrap"
                             >
                             {availableFormats.map((format) => (
                                 <FormItem key={format}>
@@ -193,7 +192,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                     )}
                 />
             </div>
-             <div className="space-y-3 md:col-span-2">
+             <div className="space-y-3">
                  <h3 className="text-base font-medium text-muted-foreground">Tone</h3>
                  <FormField
                     control={form.control}
