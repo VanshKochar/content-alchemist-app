@@ -174,18 +174,18 @@ export function ContentDisplay({ state }: ContentDisplayProps) {
       </div>
 
       <SectionCard title="Creator Strategy Insights" description="Actionable tips to boost your content game.">
-          <Accordion type="single" collapsible className="w-full">
-            {creatorStrategyInsights.map((insight, index) => (
-               <AccordionItem value={`item-${index}`} key={index}>
-                  <AccordionTrigger className="text-base text-left hover:no-underline font-semibold">
-                    {insight.split(':')[0]}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-base text-muted-foreground pt-1 leading-relaxed">
-                    {insight.substring(insight.indexOf(':') + 1).trim()}
-                  </AccordionContent>
-               </AccordionItem>
-            ))}
-          </Accordion>
+        <div className="space-y-4">
+          {creatorStrategyInsights.map((insight, index) => (
+            <div key={index} className="p-4 bg-background rounded-lg border border-border">
+              <p className="font-semibold text-foreground">
+                {insight.split(':')[0]}
+              </p>
+              <p className="text-muted-foreground mt-1">
+                {insight.substring(insight.indexOf(':') + 1).trim()}
+              </p>
+            </div>
+          ))}
+        </div>
       </SectionCard>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
