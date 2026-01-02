@@ -39,7 +39,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 type ContentFormProps = {
-  formAction: (payload: FormValues) => void;
+  formAction: (payload: unknown) => void;
 };
 
 const platformFormats: Record<string, ('Short' | 'Video' | 'Post' | 'Thread' | 'Reel')[]> = {
@@ -100,7 +100,9 @@ export function ContentForm({ formAction }: ContentFormProps) {
   }, [watchedPlatform, availableFormats, form]);
   
   const onSubmit = (data: FormValues) => {
-    formAction(data);
+    React.startTransition(() => {
+      formAction(data);
+    });
   };
   
   return (
