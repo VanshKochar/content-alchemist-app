@@ -8,7 +8,7 @@ import { useFormStatus } from 'react-dom';
 import { Loader2, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormMessage } from './ui/form';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import {
   YoutubeIcon,
@@ -33,7 +33,7 @@ type ContentFormProps = {
   formAction: (payload: FormData) => void;
 };
 
-const platformFormats: Record<string, string[]> = {
+const platformFormats: Record<string, ('Short' | 'Long' | 'Post' | 'Thread' | 'Reel')[]> = {
   YouTube: ['Long', 'Short'],
   Instagram: ['Post', 'Reel'],
   X: ['Post', 'Thread'],
@@ -89,19 +89,12 @@ export function ContentForm({ formAction }: ContentFormProps) {
       form.setValue('contentFormat', availableFormats[0]);
     }
   }, [watchedPlatform, availableFormats, form]);
-
+  
   return (
     <Form {...form}>
       <form
         action={formAction}
-        onSubmit={(evt) => {
-          form.handleSubmit(() => {
-            // Validated, let the form action proceed
-          })(evt).catch(() => {
-            // Prevent form submission if validation fails
-            evt.preventDefault();
-          });
-        }}
+        onSubmit={form.handleSubmit(() => {})}
         className="w-full max-w-3xl"
       >
         <div className="relative w-full">
@@ -125,82 +118,119 @@ export function ContentForm({ formAction }: ContentFormProps) {
           <SubmitButton />
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-base">
-          <span className="text-muted-foreground font-medium">I'm creating for</span>
-          <FormField
-            control={form.control}
-            name="targetPlatform"
-            render={({ field }) => (
-              <FormItem>
-                <Controller
-                  control={form.control}
-                  name="targetPlatform"
-                  render={({ field }) => (
-                    <ToggleGroup
-                      type="single"
-                      value={field.value}
-                      onValueChange={(value) => {
-                        if (value) field.onChange(value);
-                      }}
-                      className="gap-2"
-                    >
-                      {Object.keys(platformFormats).map((platform) => {
-                         const Icon = platformIcons[platform];
-                         return(
-                          <FormItem key={platform}>
-                            <FormControl>
-                              <ToggleGroupItem value={platform} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
-                                <Icon className="w-5 h-5 mr-2" />
-                                {platform}
-                              </ToggleGroupItem>
-                            </FormControl>
-                          </FormItem>
-                         );
-                      })}
-                    </ToggleGroup>
-                  )}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+            <div className="space-y-3">
+                 <h3 className="text-base font-medium text-muted-foreground">Platform</h3>
+                 <FormField
+                    control={form.control}
+                    name="targetPlatform"
+                    render={({ field }) => (
+                    <FormItem>
+                        <Controller
+                        control={form.control}
+                        name="targetPlatform"
+                        render={({ field }) => (
+                            <ToggleGroup
+                            type="single"
+                            value={field.value}
+                            onValueChange={(value) => {
+                                if (value) field.onChange(value);
+                            }}
+                            className="gap-2 justify-start"
+                            >
+                            {Object.keys(platformFormats).map((platform) => {
+                                const Icon = platformIcons[platform];
+                                return(
+                                <FormItem key={platform}>
+                                    <FormControl>
+                                    <ToggleGroupItem value={platform} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
+                                        <Icon className="w-5 h-5 mr-2" />
+                                        {platform}
+                                    </ToggleGroupItem>
+                                    </FormControl>
+                                </FormItem>
+                                );
+                            })}
+                            </ToggleGroup>
+                        )}
+                        />
+                    </FormItem>
+                    )}
                 />
-              </FormItem>
-            )}
-          />
-          <span className="text-muted-foreground font-medium">in a</span>
-           <FormField
-            control={form.control}
-            name="creatorTone"
-            render={({ field }) => (
-               <FormItem>
-                 <Controller
-                   control={form.control}
-                   name="creatorTone"
-                   render={({ field }) => (
-                    <ToggleGroup
-                      type="single"
-                      value={field.value}
-                      onValueChange={(value) => {
-                        if (value) field.onChange(value);
-                      }}
-                       className="gap-2"
-                    >
-                      {['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling'].map((tone) => (
-                        <FormItem key={tone}>
-                          <FormControl>
-                             <ToggleGroupItem value={tone} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
-                               {tone}
-                             </ToggleGroupItem>
-                          </FormControl>
-                        </FormItem>
-                      ))}
-                    </ToggleGroup>
-                   )}
-                 />
-               </FormItem>
-            )}
-          />
-           <span className="text-muted-foreground font-medium">style.</span>
+            </div>
+            <div className="space-y-3">
+                 <h3 className="text-base font-medium text-muted-foreground">Format</h3>
+                 <FormField
+                    control={form.control}
+                    name="contentFormat"
+                    render={({ field }) => (
+                    <FormItem>
+                        <Controller
+                        control={form.control}
+                        name="contentFormat"
+                        render={({ field }) => (
+                            <ToggleGroup
+                            type="single"
+                            value={field.value}
+                            onValueChange={(value) => {
+                                if (value) field.onChange(value);
+                            }}
+                            className="gap-2 justify-start"
+                            >
+                            {availableFormats.map((format) => (
+                                <FormItem key={format}>
+                                <FormControl>
+                                    <ToggleGroupItem value={format} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
+                                    {format}
+                                    </ToggleGroupItem>
+                                </FormControl>
+                                </FormItem>
+                            ))}
+                            </ToggleGroup>
+                        )}
+                        />
+                    </FormItem>
+                    )}
+                />
+            </div>
+             <div className="space-y-3 md:col-span-2">
+                 <h3 className="text-base font-medium text-muted-foreground">Tone</h3>
+                 <FormField
+                    control={form.control}
+                    name="creatorTone"
+                    render={({ field }) => (
+                    <FormItem>
+                        <Controller
+                        control={form.control}
+                        name="creatorTone"
+                        render={({ field }) => (
+                            <ToggleGroup
+                            type="single"
+                            value={field.value}
+                            onValueChange={(value) => {
+                                if (value) field.onChange(value);
+                            }}
+                            className="gap-2 flex-wrap justify-start"
+                            >
+                            {['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling'].map((tone) => (
+                                <FormItem key={tone}>
+                                <FormControl>
+                                    <ToggleGroupItem value={tone} className="h-11 px-4 text-base rounded-full data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:border-primary/20 border-2 border-transparent">
+                                    {tone}
+                                    </ToggleGroupItem>
+                                </FormControl>
+                                </FormItem>
+                            ))}
+                            </ToggleGroup>
+                        )}
+                        />
+                    </FormItem>
+                    )}
+                />
+            </div>
         </div>
         
         {/* Hidden fields */}
-        <input type="hidden" {...form.register('contentFormat')} />
         <input type="hidden" {...form.register('audienceLevel')} />
         <input type="hidden" {...form.register('goal')} />
       </form>
