@@ -14,7 +14,7 @@ import {z} from 'genkit';
 const GenerateViralHooksInputSchema = z.object({
   creatorNiche: z.string().describe('The creator niche or topic.'),
   targetPlatform: z.enum(['YouTube', 'Instagram', 'X', 'LinkedIn']).describe('The target platform (YouTube / Instagram / X / LinkedIn).'),
-  contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']).describe('The content format (Short / Long / Post / Thread / Reel).'),
+  contentFormat: z.enum(['Short', 'Video', 'Post', 'Thread', 'Reel']).describe('The content format (Short / Video / Post / Thread / Reel).'),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']).describe('The creator tone (Professional / Gen-Z / Educational / Bold / Storytelling).'),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']).describe('The goal (Growth / Engagement / Authority / Monetization).'),
   audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional().describe('Optional: audience level (Beginner / Intermediate / Advanced).'),

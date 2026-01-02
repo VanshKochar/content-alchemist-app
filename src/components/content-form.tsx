@@ -23,7 +23,7 @@ const formSchema = z.object({
     .min(3, 'Please enter a topic.')
     .max(500, 'Topic must be 500 characters or less.'),
   targetPlatform: z.enum(['YouTube', 'Instagram', 'X', 'LinkedIn']),
-  contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']),
+  contentFormat: z.enum(['Short', 'Video', 'Post', 'Thread', 'Reel']),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']),
   audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']),
@@ -33,11 +33,11 @@ type ContentFormProps = {
   formAction: (payload: FormData) => void;
 };
 
-const platformFormats: Record<string, ('Short' | 'Long' | 'Post' | 'Thread' | 'Reel')[]> = {
-  YouTube: ['Long', 'Short'],
-  Instagram: ['Post', 'Reel'],
+const platformFormats: Record<string, ('Short' | 'Video' | 'Post' | 'Thread' | 'Reel')[]> = {
+  YouTube: ['Video', 'Short'],
+  Instagram: ['Post', 'Reel', 'Thread'],
   X: ['Post', 'Thread'],
-  LinkedIn: ['Post'],
+  LinkedIn: ['Post', 'Video'],
 };
 
 const platformIcons: Record<string, React.FC<any>> = {

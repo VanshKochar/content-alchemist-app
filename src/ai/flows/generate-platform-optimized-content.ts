@@ -17,7 +17,7 @@ import {z} from 'genkit';
 const GeneratePlatformOptimizedContentInputSchema = z.object({
   creatorNiche: z.string().describe("The creator's niche or topic."),
   targetPlatform: z.enum(['YouTube', 'Instagram', 'X', 'LinkedIn']).describe('The target platform.'),
-  contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']).describe('The content format.'),
+  contentFormat: z.enum(['Short', 'Video', 'Post', 'Thread', 'Reel']).describe('The content format.'),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']).describe("The creator's tone."),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']).describe('The content goal.'),
   audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional().describe('The audience level (optional).'),
@@ -98,8 +98,8 @@ Avoid generic hooks. Make them niche-specific.
 ### 2️⃣ MAIN CONTENT (CORE CREATION)
 Create the full content based on format:
 
-• Short/Reel → 30–45 sec script with pacing
-• Long → Structured outline with sections
+• Short/Reel/Video → 30–45 sec script with pacing
+• Video → Structured outline with sections
 • Post/Thread → Optimized copy with flow
 
 Use strategic storytelling and clarity.

@@ -10,7 +10,7 @@ import { z } from 'zod';
 const formSchema = z.object({
   creatorNiche: z.string().min(3, 'Niche must be at least 3 characters.'),
   targetPlatform: z.enum(['YouTube', 'Instagram', 'X', 'LinkedIn']),
-  contentFormat: z.enum(['Short', 'Long', 'Post', 'Thread', 'Reel']),
+  contentFormat: z.enum(['Short', 'Video', 'Post', 'Thread', 'Reel']),
   creatorTone: z.enum(['Professional', 'Gen-Z', 'Educational', 'Bold', 'Storytelling']),
   goal: z.enum(['Growth', 'Engagement', 'Authority', 'Monetization']),
   audienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced', 'general']).optional(),
