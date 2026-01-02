@@ -24,10 +24,6 @@ export default function Home() {
   return (
     <main className="container mx-auto max-w-5xl px-4 py-8 md:py-16">
       <div className="flex flex-col items-center text-center">
-        <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/10 text-primary font-medium py-1 px-3">
-            <Wand2 className="w-3 h-3 mr-2"/>
-            Content Alchemist
-        </Badge>
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground mb-4 text-balance">
           AI Content Generator
         </h1>
