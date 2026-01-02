@@ -51,6 +51,13 @@ const platformIcons: Record<string, React.ElementType> = {
   LinkedIn: LinkedinIcon,
 };
 
+const platformFormats: Record<string, string[]> = {
+    YouTube: ['Long', 'Short'],
+    Instagram: ['Post', 'Reel'],
+    X: ['Post', 'Thread'],
+    LinkedIn: ['Post'],
+};
+
 function SubmitButton() {
   const { pending } = useFormStatus();
 
@@ -83,6 +90,17 @@ export function ContentForm({ formAction }: ContentFormProps) {
       audienceLevel: 'general',
     },
   });
+
+  const watchedPlatform = form.watch('targetPlatform');
+  const availableFormats = platformFormats[watchedPlatform] || [];
+
+  React.useEffect(() => {
+    const currentFormat = form.getValues('contentFormat');
+    if (!availableFormats.includes(currentFormat)) {
+      form.setValue('contentFormat', availableFormats[0]);
+    }
+  }, [watchedPlatform, availableFormats, form]);
+
 
   return (
     <Card>
@@ -117,7 +135,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {['YouTube', 'Instagram', 'X', 'LinkedIn'].map((platform) => {
+                        {Object.keys(platformFormats).map((platform) => {
                           const Icon = platformIcons[platform];
                           return (
                             <SelectItem key={platform} value={platform}>
@@ -141,14 +159,14 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Format</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                    <Select onValueChange={field.onChange} value={field.value} name={field.name}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a format" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {['Short', 'Long', 'Post', 'Thread', 'Reel'].map((format) => (
+                        {availableFormats.map((format) => (
                           <SelectItem key={format} value={format}>
                             {format}
                           </SelectItem>
@@ -218,7 +236,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Audience Level</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                    <Select onValue-change={field.onChange} defaultValue={field.value} name={field.name}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Optional" />
