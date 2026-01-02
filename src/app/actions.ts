@@ -27,8 +27,8 @@ export async function generateContent(prevState: State, formData: FormData): Pro
   const parsed = formSchema.safeParse(rawFormData);
 
   if (!parsed.success) {
-    // A more detailed error message can be constructed from parsed.error
-    return { data: null, error: 'Invalid form data. Please check your inputs.' };
+    const errorMessages = parsed.error.errors.map((e) => e.message).join(', ');
+    return { data: null, error: `Invalid form data: ${errorMessages}` };
   }
   
   const input: GeneratePlatformOptimizedContentInput = {
