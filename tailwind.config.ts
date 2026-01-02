@@ -18,8 +18,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-belleza)", ...fontFamily.sans],
-        serif: ["var(--font-alegreya)", ...fontFamily.serif],
+        sans: ["var(--font-inter)", ...fontFamily.sans],
       },
       colors: {
         background: 'hsl(var(--background))',

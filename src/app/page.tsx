@@ -21,24 +21,22 @@ export default function Home() {
   const [state, formAction] = useActionState(generateContent, initialState);
 
   return (
-    <>
-      <header className="sticky top-0 z-20 bg-background/80 backdrop-blur-lg border-b border-primary/10">
-        <div className="container mx-auto flex h-20 items-center px-4">
-          <div className="flex items-center gap-3">
-            <AlchemyIcon className="w-8 h-8 text-primary" />
-            <h1 className="text-3xl font-bold text-foreground tracking-wider">
-              Content Alchemy
-            </h1>
-          </div>
+    <div className="flex min-h-screen bg-background">
+      <aside className="w-96 fixed top-0 left-0 h-full overflow-y-auto bg-background border-r border-border p-8">
+        <div className="flex items-center gap-3 mb-10">
+          <AlchemyIcon className="w-8 h-8 text-primary" />
+          <h1 className="text-2xl font-bold text-foreground tracking-wide">
+            Content Alchemy
+          </h1>
         </div>
-      </header>
+        <ContentForm formAction={formAction} />
+      </aside>
 
-      <main className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-        <div className="space-y-12">
-          <ContentForm formAction={formAction} />
+      <main className="ml-96 flex-1 p-8">
+        <div className="max-w-4xl mx-auto">
           <ContentDisplay state={state} />
         </div>
       </main>
-    </>
+    </div>
   );
 }
