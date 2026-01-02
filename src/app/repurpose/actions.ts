@@ -2,9 +2,8 @@
 
 import {
   repurposeContent,
-  type RepurposeContentInput,
-  type RepurposeContentOutput,
 } from '@/ai/flows/repurpose-content';
+import type { RepurposeContentInput, RepurposeContentOutput } from '@/ai/schemas/repurpose';
 import { z } from 'zod';
 
 const formSchema = z.object({

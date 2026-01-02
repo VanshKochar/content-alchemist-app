@@ -1,6 +1,6 @@
 'use client';
 
-import type { RepurposeContentOutput } from '@/ai/flows/repurpose-content';
+import type { RepurposeContentOutput } from '@/ai/schemas/repurpose';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ClipboardList, Copy, Youtube, Instagram, Twitter, Linkedin } from 'lucide-react';
 import { useFormStatus } from 'react-dom';

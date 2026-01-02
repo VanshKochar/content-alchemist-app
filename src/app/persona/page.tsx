@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { GenerateAudiencePersonaOutput } from '@/ai/flows/generate-audience-persona';
+import type { GenerateAudiencePersonaOutput } from '@/ai/schemas/persona';
 import { generateAudiencePersonaAction } from './actions';
 import { PersonaForm } from './_components/persona-form';
 import { PersonaDisplay } from './_components/persona-display';

@@ -1,6 +1,6 @@
 'use client';
 
-import type { GenerateAudiencePersonaOutput } from '@/ai/flows/generate-audience-persona';
+import type { GenerateAudiencePersonaOutput } from '@/ai/schemas/persona';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ClipboardList, User, Heart, ThumbsDown, Wand, Lightbulb, Users } from 'lucide-react';
 import { useFormStatus } from 'react-dom';

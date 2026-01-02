@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { RepurposeContentOutput } from '@/ai/flows/repurpose-content';
+import type { RepurposeContentOutput } from '@/ai/schemas/repurpose';
 import { repurposeContentAction } from './actions';
 import { RepurposeForm } from './_components/repurpose-form';
 import { RepurposeDisplay } from './_components/repurpose-display';

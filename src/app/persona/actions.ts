@@ -2,9 +2,8 @@
 
 import {
   generateAudiencePersona,
-  type GenerateAudiencePersonaInput,
-  type GenerateAudiencePersonaOutput,
 } from '@/ai/flows/generate-audience-persona';
+import type { GenerateAudiencePersonaInput, GenerateAudiencePersonaOutput } from '@/ai/schemas/persona';
 import { z } from 'zod';
 
 const formSchema = z.object({
