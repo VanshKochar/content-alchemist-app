@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -9,8 +10,6 @@ import { Loader2, Wand2, ChevronDown } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from './icons';
-import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import {
   Select,
   SelectContent,
@@ -18,7 +17,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormMessage } from './ui/form';
 
 const formSchema = z.object({
@@ -37,13 +35,6 @@ type ContentFormProps = {
   formAction: (payload: FormData) => void;
 };
 
-const platformIcons: Record<string, React.ElementType> = {
-  YouTube: YoutubeIcon,
-  Instagram: InstagramIcon,
-  X: XIcon,
-  LinkedIn: LinkedinIcon,
-};
-
 const platformFormats: Record<string, string[]> = {
     YouTube: ['Long', 'Short'],
     Instagram: ['Post', 'Reel'],
@@ -58,15 +49,14 @@ function SubmitButton() {
     <Button 
         type="submit" 
         disabled={pending} 
-        size="icon"
-        className="absolute right-3 bottom-3 h-12 w-12 rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 transform hover:scale-110 active:scale-100"
+        className="w-full h-14 text-lg font-semibold rounded-xl bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-300"
     >
       {pending ? (
-          <Loader2 className="h-6 w-6 animate-spin" />
+          <Loader2 className="h-6 w-6 animate-spin mr-3" />
       ) : (
-          <Wand2 className="h-6 w-6" />
+          <Wand2 className="h-6 w-6 mr-3" />
       )}
-      <span className="sr-only">Generate Content</span>
+      Generate Content
     </Button>
   );
 }
@@ -97,20 +87,20 @@ export function ContentForm({ formAction }: ContentFormProps) {
 
   return (
     <Form {...form}>
-      <form 
+      <form
         action={formAction}
         onSubmit={(evt) => {
-          form.handleSubmit((data) => {
-            const formData = new FormData();
-            Object.entries(data).forEach(([key, value]) => {
-              formData.append(key, value);
-            });
-            formAction(formData);
-          })(evt).catch(() => {});
+          const formData = new FormData(evt.currentTarget);
+          form.handleSubmit(() => {
+            // Validated, let the form action proceed
+          })(evt).catch(() => {
+            // Prevent form submission if validation fails
+            evt.preventDefault();
+          });
         }}
         className="w-full max-w-3xl"
       >
-        <div className="relative w-full shadow-xl shadow-primary/10 rounded-3xl">
+        <div className="relative w-full shadow-2xl shadow-primary/10 rounded-3xl bg-card border border-border/10">
           <FormField
             control={form.control}
             name="creatorNiche"
@@ -121,25 +111,22 @@ export function ContentForm({ formAction }: ContentFormProps) {
                     placeholder="e.g., The best beach for beginner surfers in Europe"
                     {...field}
                     name={field.name}
-                    className="w-full min-h-[80px] rounded-3xl border-2 border-transparent bg-card p-6 pr-20 text-base focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    className="w-full min-h-[120px] rounded-t-3xl border-0 bg-transparent p-6 text-base resize-none focus-visible:ring-0 focus-visible:ring-offset-0"
                   />
                 </FormControl>
-                <FormMessage className="absolute -bottom-6 left-2 text-red-500" />
+                <FormMessage className="absolute -bottom-6 left-4 text-red-500" />
               </FormItem>
             )}
           />
-          <SubmitButton />
-        </div>
-        
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <FormField
+          <div className="p-4 border-t border-border/10 flex flex-wrap items-center justify-start gap-3">
+             <FormField
               control={form.control}
               name="creatorTone"
               render={({ field }) => (
                 <FormItem>
                   <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                     <FormControl>
-                      <SelectTrigger className="rounded-full shadow-md shadow-primary/5 bg-card border-border/80 h-11 text-sm font-medium">
+                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
                         <SelectValue />
                       </SelectTrigger>
                     </FormControl>
@@ -161,22 +148,38 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 <FormItem>
                   <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                     <FormControl>
-                      <SelectTrigger className="rounded-full shadow-md shadow-primary/5 bg-card border-border/80 h-11 text-sm font-medium">
+                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
                         <SelectValue />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {Object.keys(platformFormats).map((platform) => {
-                        const Icon = platformIcons[platform];
-                        return (
+                      {Object.keys(platformFormats).map((platform) => (
                           <SelectItem key={platform} value={platform}>
-                            <div className="flex items-center gap-2">
-                              {Icon && <Icon className="w-4 h-4" />}
-                              {platform}
-                            </div>
+                            {platform}
                           </SelectItem>
-                        );
-                      })}
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="contentFormat"
+              render={({ field }) => (
+                <FormItem>
+                  <Select onValueChange={field.onChange} value={field.value} name={field.name}>
+                    <FormControl>
+                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
+                        <SelectValue/>
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {availableFormats.map((format) => (
+                        <SelectItem key={format} value={format}>
+                          {format}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </FormItem>
@@ -189,7 +192,7 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 <FormItem>
                   <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                     <FormControl>
-                      <SelectTrigger className="rounded-full shadow-md shadow-primary/5 bg-card border-border/80 h-11 text-sm font-medium">
+                      <SelectTrigger className="rounded-full shadow-sm bg-background border-border/80 h-10 text-sm font-medium focus:ring-primary">
                         <SelectValue />
                       </SelectTrigger>
                     </FormControl>
@@ -203,12 +206,15 @@ export function ContentForm({ formAction }: ContentFormProps) {
                 </FormItem>
               )}
             />
+          </div>
         </div>
 
-        {/* Hidden fields for other form data */}
-        <input type="hidden" {...form.register('contentFormat')} />
+        <div className="mt-8">
+            <SubmitButton />
+        </div>
+        
+        {/* Hidden field for goal, can be exposed if needed */}
         <input type="hidden" {...form.register('goal')} />
-
       </form>
     </Form>
   );
