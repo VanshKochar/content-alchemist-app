@@ -68,7 +68,7 @@ export function RepurposeForm({ formAction }: RepurposeFormProps) {
           <FormField control={form.control} name="creatorTone" render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-base font-medium text-muted-foreground">Tone</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                   </FormControl>
@@ -86,7 +86,7 @@ export function RepurposeForm({ formAction }: RepurposeFormProps) {
           <FormField control={form.control} name="goal" render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-base font-medium text-muted-foreground">Goal</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                   </FormControl>
