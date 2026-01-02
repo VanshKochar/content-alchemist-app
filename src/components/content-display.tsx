@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Flame,
   Gem,
+  Hash,
   Lightbulb,
   Megaphone,
   Target,
@@ -91,6 +92,7 @@ export function ContentDisplay({ state }: ContentDisplayProps) {
     ctaSoft,
     ctaHard,
     platformOptimization,
+    hashtagStrategy,
     creatorStrategyInsights,
   } = state.data;
 
@@ -183,6 +185,22 @@ export function ContentDisplay({ state }: ContentDisplayProps) {
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+          <CardHeader className="flex items-center gap-3 flex-row">
+            <Hash className="w-6 h-6 text-primary" />
+            <CardTitle className="font-headline text-2xl">Hashtag & Keyword Strategy</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-2">
+              {hashtagStrategy.map((tag, index) => (
+                <Badge key={index} variant="outline" className="text-sm">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
       <Card>
         <CardHeader className="flex items-center gap-3 flex-row">
