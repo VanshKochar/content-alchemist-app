@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { generateContent } from '@/app/actions';
 import { ContentForm } from '@/components/content-form';
 import { ContentDisplay } from '@/components/content-display';
@@ -18,7 +18,7 @@ const initialState: InitialState = {
 };
 
 export default function Home() {
-  const [state, formAction] = useFormState(generateContent, initialState);
+  const [state, formAction] = useActionState(generateContent, initialState);
 
   return (
     <div className="min-h-screen w-full">
